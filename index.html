@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NoirOS — Dark Neutral Liquid Glass</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <svg class="filters" aria-hidden="true">
+    <filter id="liquid-distortion">
+      <feTurbulence type="fractalNoise" baseFrequency="0.009 0.016" numOctaves="2" seed="16" result="noise"/>
+      <feGaussianBlur in="noise" stdDeviation="2.2" result="softNoise"/>
+      <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="10" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="goo">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="11" result="blur"/>
+      <feColorMatrix in="blur" mode="matrix"
+        values="1 0 0 0 0
+                0 1 0 0 0
+                0 0 1 0 0
+                0 0 0 18 -7" result="goo"/>
+      <feBlend in="SourceGraphic" in2="goo"/>
+    </filter>
+  </svg>
+
+  <div class="grain"></div>
+  <div class="cursor-light" id="cursorLight"></div>
+
+  <div class="ambient">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="orb orb-c"></span>
+    <span class="orb orb-d"></span>
+  </div>
+
+  <header class="header">
+    <nav class="nav liquid-glass">
+      <a class="brand" href="#">
+        <span class="brand-mark"></span>
+        <span>NOIR</span>
+      </a>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Открыть меню">
+        <i></i><i></i>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#overview">Overview</a>
+        <a href="#material">Glass</a>
+        <a href="#motion">Motion</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+
+      <a class="nav-action magnetic" href="#start">Get started</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="overview">
+      <div class="hero-copy reveal">
+        <a class="badge liquid-glass" href="#material">
+          <span class="status-dot"></span>
+          <b>Dark neutral</b>
+          <span>Liquid glass UI</span>
+          <em>→</em>
+        </a>
+
+        <h1>Calm glass for focused products.</h1>
+        <p>
+          Тёмная нейтральная тема в духе iOS: глубокий графитовый фон,
+          заметные стеклянные панели, мягкие белые блики и аккуратная анимация.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-dark magnetic" href="#start">
+            Start project <span>→</span>
+          </a>
+          <a class="btn btn-glass liquid-glass magnetic" href="#material">
+            View material <span class="play">▶</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="stage reveal">
+        <div class="stage-glow"></div>
+
+        <article class="workspace liquid-glass tilt-card">
+          <div class="workspace-top">
+            <button class="round-control" aria-label="Brightness"><span></span></button>
+            <div class="profile"></div>
+          </div>
+
+          <div class="workspace-title">
+            <span>Workspace</span>
+            <h2>Good evening, Alex.</h2>
+          </div>
+
+          <div class="task-list">
+            <div class="task glass-row">
+              <div class="task-icon">✦</div>
+              <div>
+                <strong>Interface polish</strong>
+                <small>Updated 8 min ago</small>
+              </div>
+              <b>88%</b>
+            </div>
+
+            <div class="task glass-row">
+              <div class="task-icon dark">◐</div>
+              <div>
+                <strong>Glass system</strong>
+                <small>12 components ready</small>
+              </div>
+              <b>72%</b>
+            </div>
+
+            <div class="task glass-row">
+              <div class="task-icon">⌁</div>
+              <div>
+                <strong>Motion review</strong>
+                <small>Micro-interactions</small>
+              </div>
+              <b>46%</b>
+            </div>
+          </div>
+
+          <a class="panel-link liquid-glass" href="#motion">
+            Open dashboard
+            <span>↗</span>
+          </a>
+        </article>
+
+        <article class="floating analytics liquid-glass tilt-card">
+          <small>Focus score</small>
+          <strong>94</strong>
+          <p>+12% this week</p>
+
+          <div class="bars">
+            <i style="--h:42%"></i>
+            <i style="--h:60%"></i>
+            <i style="--h:84%"></i>
+            <i style="--h:68%"></i>
+            <i style="--h:76%"></i>
+            <i style="--h:50%"></i>
+            <i style="--h:58%"></i>
+          </div>
+
+          <div class="days">
+            <span>M</span><span>T</span><span class="active">W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+          </div>
+        </article>
+
+        <article class="floating switch liquid-glass tilt-card">
+          <div class="segmented" id="segmented">
+            <button class="active" data-mode="dim">☾</button>
+            <button data-mode="deep">●</button>
+            <button data-mode="mist">≋</button>
+            <span class="thumb"></span>
+          </div>
+        </article>
+
+        <div class="beam"></div>
+      </div>
+    </section>
+
+    <section class="material reveal" id="material">
+      <div class="section-title">
+        <span>Material</span>
+        <h2>Нейтральное стекло без кислотных цветов.</h2>
+        <p>
+          Вместо ярких градиентов — графит, серебро, мягкие ореолы и плотные стеклянные края.
+        </p>
+      </div>
+
+      <div class="cards">
+        <article class="info-card liquid-glass tilt-card">
+          <span>01</span>
+          <h3>Thick edge</h3>
+          <p>Двойная обводка и внутренний shadow создают ощущение толстой стеклянной линзы.</p>
+        </article>
+
+        <article class="info-card liquid-glass tilt-card">
+          <span>02</span>
+          <h3>Neutral glare</h3>
+          <p>Белые и серые блики двигаются от курсора, но не ломают минимализм.</p>
+        </article>
+
+        <article class="info-card liquid-glass tilt-card">
+          <span>03</span>
+          <h3>Dark depth</h3>
+          <p>Слои полупрозрачны, поэтому фон слегка преломляется через карточки.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="motion" id="motion">
+      <div class="motion-copy reveal">
+        <span>Motion</span>
+        <h2>Тихая анимация, которая выглядит дорого.</h2>
+        <p>
+          Reveal, floating panels, magnetic buttons, parallax tilt, animated charts
+          и iOS-like segmented control работают без библиотек.
+        </p>
+      </div>
+
+      <div class="control-center liquid-glass reveal">
+        <div class="quick-grid">
+          <div class="quick-tile active">
+            <b>AirDrop</b>
+            <span>Contacts Only</span>
+          </div>
+          <div class="quick-tile">
+            <b>Focus</b>
+            <span>Design</span>
+          </div>
+        </div>
+
+        <div class="slider-card">
+          <span>Brightness</span>
+          <div class="slider"><i style="width: 74%"></i></div>
+        </div>
+
+        <div class="slider-card">
+          <span>Glass opacity</span>
+          <div class="slider"><i style="width: 62%"></i></div>
+        </div>
+
+        <div class="dock" aria-hidden="true">
+          <i>✧</i><i>◐</i><i>⌁</i><i>◎</i>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing reveal" id="pricing">
+      <article class="price liquid-glass">
+        <div>
+          <span>Starter</span>
+          <h2>€29</h2>
+          <p>Один экран, тёмный glass-hero, адаптивность и базовая анимация.</p>
+        </div>
+        <a class="btn btn-glass liquid-glass magnetic" href="#start">Choose →</a>
+      </article>
+
+      <article class="price featured liquid-glass">
+        <div>
+          <span>Pro</span>
+          <h2>€79</h2>
+          <p>Полный лендинг, дополнительные секции, motion layer и кастомизация.</p>
+        </div>
+        <a class="btn btn-dark magnetic" href="#start">Choose →</a>
+      </article>
+    </section>
+
+    <section class="final liquid-glass reveal" id="start">
+      <span class="spark">✦</span>
+      <div>
+        <h2>Dark glass version is ready.</h2>
+        <p>Открой index.html, меняй текст и используй как основу для премиального лендинга.</p>
+      </div>
+      <a class="btn btn-dark magnetic" href="#">Download UI</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 NoirOS. Dark neutral liquid glass concept.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
